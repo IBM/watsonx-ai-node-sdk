@@ -25,7 +25,7 @@ import {
   transformStreamToObjectStream,
   transformStreamToStringStream,
 } from './lib/common';
-import { validateRequestParams } from './helpers/validators';
+import { isIbmCloudUrl, validateRequestParams } from './helpers/validators';
 import { WatsonxBaseService } from './base';
 import * as Types from './types';
 import * as BaseTypes from './base/types';
@@ -6827,9 +6827,7 @@ class WatsonXAI extends WatsonxBaseService {
   public async createSpace(
     params: WatsonXAI.CreateSpaceParams
   ): Promise<WatsonXAI.Response<WatsonXAI.SpaceResource>> {
-    const requiredParams = this.wxServiceUrl.includes('.cloud.ibm.com')
-      ? ['name', 'storage']
-      : ['name'];
+    const requiredParams = isIbmCloudUrl(this.wxServiceUrl) ? ['name', 'storage'] : ['name'];
     const validParams = [
       'description',
       'storage',

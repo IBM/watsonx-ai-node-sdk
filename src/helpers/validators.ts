@@ -81,3 +81,19 @@ export const validateRequiredOneOf = (
   if (isAnyRequired && foundExactlyOne === false)
     throw new Error(`One of the following parameters is required: ${requiredParams}`);
 };
+
+/**
+ * Checks whether the hostname of the given URL is `cloud.ibm.com` or one of its subdomains.
+ *
+ * @param {string} url - URL to check.
+ * @returns {boolean} True if the URL hostname belongs to `cloud.ibm.com`, false otherwise
+ *   (including when the URL cannot be parsed).
+ */
+export const isIbmCloudUrl = (url: string): boolean => {
+  try {
+    const { hostname } = new URL(url);
+    return hostname === 'cloud.ibm.com' || hostname.endsWith('.cloud.ibm.com');
+  } catch {
+    return false;
+  }
+};

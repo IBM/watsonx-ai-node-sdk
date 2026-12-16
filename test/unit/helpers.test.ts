@@ -16,10 +16,36 @@ import {
   convertUtilityToolToWatsonxTool,
   convertWatsonxToolCallToUtilityToolCall,
 } from '../../src';
-import { validateRequestParams, validateRequiredOneOf } from '../../src/helpers/validators';
+import {
+  isIbmCloudUrl,
+  validateRequestParams,
+  validateRequiredOneOf,
+} from '../../src/helpers/validators';
 import type WatsonXAI from '../../src/vml_v1';
 
 describe('Helpers Tests', () => {
+  describe('isIbmCloudUrl', () => {
+    test.each([
+      'https://us-south.ml.cloud.ibm.com/wx',
+      'https://api.dataplatform.cloud.ibm.com',
+      'https://cloud.ibm.com',
+    ])('returns true for %s', (url) => {
+      expect(isIbmCloudUrl(url)).toBe(true);
+    });
+
+    test.each([
+      'https://evil.com/?x=.cloud.ibm.com',
+      'https://evil.com/.cloud.ibm.com',
+      'https://cloud.ibm.com.evil.com',
+      'https://notcloud.ibm.com',
+      'https://my-cpd-host.example.com',
+      'not a url',
+      '',
+    ])('returns false for %s', (url) => {
+      expect(isIbmCloudUrl(url)).toBe(false);
+    });
+  });
+
   describe('converters', () => {
     describe('convertUtilityToolToWatsonxTool', () => {
       test('converts utility tool with input_schema', () => {

@@ -12,5 +12,5 @@
  * the License.
  */
 
-export const VERSION = '1.7.17';
-export const VERSION_DATE = '2026-10-28';
+export const VERSION = '1.7.18';
+export const VERSION_DATE = '2026-12-16';

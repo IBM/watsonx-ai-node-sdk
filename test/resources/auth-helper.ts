@@ -15,6 +15,7 @@
 import fs from 'fs';
 import dotenv from 'dotenv';
 import path from 'path';
+import { isIbmCloudUrl } from '../../src/helpers/validators';
 
 // this variable will either hold the normal `describe` method from `jest`
 // or will be an alias for `describe.skip` from `jest` (skipping all tests)
@@ -67,10 +68,7 @@ function loadConfig() {
 }
 
 function checkCPD() {
-  if (
-    process.env.WATSONX_AI_SERVICE_URL &&
-    process.env.WATSONX_AI_SERVICE_URL.includes('cloud.ibm.com')
-  ) {
+  if (process.env.WATSONX_AI_SERVICE_URL && isIbmCloudUrl(process.env.WATSONX_AI_SERVICE_URL)) {
     describeToUse = describe.skip.bind(describe);
     describeToUse.skip = describeToUse;
   }
